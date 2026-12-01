@@ -1,0 +1,30 @@
+{
+  "expo": {
+    "name": "Venom vs Spider-Man",
+    "slug": "venom-vs-spiderman",
+    "version": "1.0.0",
+    "orientation": "landscape",
+    "icon": "./assets/venom.png",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#000000",
+    "splash": {
+      "image": "./assets/venom.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#000000"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "requireFullScreen": true
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#000000",
+        "foregroundImage": "./assets/venom.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    }
+  }
+}
