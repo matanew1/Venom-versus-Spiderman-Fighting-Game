@@ -72,11 +72,11 @@ export const GRAVITY = 2400; // px/s^2
 export const FIGHTERS: Record<FighterId, FighterConfig> = {
   venom: {
     name: 'Venom', maxHp: 100, speed: 450, jumpVelocity: -900,
-    attackRange: 220, baseDamage: 6, damageSpread: 4,
+    attackRange: 160, baseDamage: 6, damageSpread: 4,
   },
   spiderman: {
     name: 'Spider-man', maxHp: 100, speed: 450, jumpVelocity: -900,
-    attackRange: 140, baseDamage: 6, damageSpread: 4,
+    attackRange: 190, baseDamage: 6, damageSpread: 4,
   },
 };
 

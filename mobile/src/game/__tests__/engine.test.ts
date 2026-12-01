@@ -160,7 +160,7 @@ test('attack resolves at end of animation, not before', () => {
 });
 
 test('out of range attack deals no damage', () => {
-  const s0 = withX(createInitialState(), 0, FIGHTERS.venom.attackRange); // exactly at range: miss
+  const s0 = withX(createInitialState(), 0, Math.max(FIGHTERS.venom.attackRange, FIGHTERS.spiderman.attackRange)); // at the longer range: both miss
   const { s, hits } = attackOnce(s0, inp({ attack: true }, { attack: true }));
   assert.equal(hits.length, 0);
   assert.equal(s.fighters.venom.hp, 100);
@@ -169,13 +169,13 @@ test('out of range attack deals no damage', () => {
   assert.equal(s.fighters.spiderman.anim, 'idle');
 });
 
-test('asymmetric ranges: venom reaches, spiderman does not', () => {
-  const s0 = withX(createInitialState(), 100, 300); // 200 apart: venom 220 ok, spidey 140 no
+test('asymmetric ranges: spiderman reaches, venom does not', () => {
+  const s0 = withX(createInitialState(), 100, 275); // 175 apart: spidey 190 ok, venom 160 no
   const { s, hits } = attackOnce(s0, inp({ attack: true }, { attack: true }));
   assert.equal(hits.length, 1);
-  assert.equal(hits[0]!.attacker, 'venom');
-  assert.ok(s.fighters.spiderman.hp < 100);
-  assert.equal(s.fighters.venom.hp, 100);
+  assert.equal(hits[0]!.attacker, 'spiderman');
+  assert.ok(s.fighters.venom.hp < 100);
+  assert.equal(s.fighters.spiderman.hp, 100);
 });
 
 test('simultaneous attacks each hit the correct target', () => {
