@@ -1,5 +1,5 @@
 // Shared contract between the game engine (engine.ts, ai.ts) and the UI layer.
-// Values mirror the original pygame game (venom_fight_game/).
+// Values mirror the original pygame version of the game.
 
 export const WORLD = {
   width: 600,
